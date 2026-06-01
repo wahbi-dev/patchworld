@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eFootball 26 Mobile – WORLD CUP PATCH (v5.5.0)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Black+Ops+One&family=Oswald:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #03a7c1;
+    --primary-dark: #027d91;
+    --bg: #f4f4f4;
+    --white: #ffffff;
+    --text: #333333;
+    --text-light: #666666;
+    --border: #e0e0e0;
+    --accent: #ff5722;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* TOP BAR */
+  .top-bar {
+    background: #1a1a2e;
+    padding: 6px 0;
+    font-size: 12px;
+  }
+  .top-bar .inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .top-bar a {
+    color: #aaa;
+    text-decoration: none;
+    margin-right: 14px;
+    transition: color .2s;
+  }
+  .top-bar a:hover { color: var(--primary); }
+  .social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #333;
+    margin-right: 6px;
+    font-size: 13px;
+    color: #ccc;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .social-icons a:hover { background: var(--primary); color: #fff; }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #03a7c1 0%, #027d91 100%);
+    padding: 14px 0;
+    box-shadow: 0 3px 10px rgba(0,0,0,.2);
+  }
+  header .inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .site-title {
+    font-family: 'Bangers', cursive;
+    font-size: 32px;
+    color: #fff;
+    letter-spacing: 2px;
+    text-decoration: none;
+    text-shadow: 2px 2px 4px rgba(0,0,0,.3);
+  }
+
+  /* NAV */
+  nav {
+    background: #222;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  }
+  nav .inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+  }
+  nav a {
+    color: #ddd;
+    text-decoration: none;
+    padding: 13px 16px;
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    transition: background .2s, color .2s;
+  }
+  nav a:hover, nav a.active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 24px;
+  }
+  @media (max-width: 768px) {
+    .container { grid-template-columns: 1fr; }
+  }
+
+  /* MAIN ARTICLE */
+  .post {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  }
+  .post-header {
+    background: linear-gradient(135deg, #0d0d1a 0%, #1a1a3e 50%, #0d1a2e 100%);
+    padding: 28px 28px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .post-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(3,167,193,.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .post-label {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .post-title {
+    font-family: 'Bangers', cursive;
+    font-size: 30px;
+    letter-spacing: 1.5px;
+    color: #fff;
+    text-shadow: 2px 2px 6px rgba(0,0,0,.5);
+    line-height: 1.2;
+    position: relative;
+  }
+
+  /* POST BODY */
+  .post-body {
+    padding: 28px;
+  }
+  .patch-title-block {
+    text-align: center;
+    background: linear-gradient(135deg, #0d0d1a, #1a1a3e);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 22px;
+  }
+  .patch-title-block .soccer-icon { font-size: 28px; }
+  .patch-title-block h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: #fff !important;
+    font-weight: 700;
+    margin: 6px 0 4px;
+  }
+  .patch-title-block .version {
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+    display: inline-block;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-top: 6px;
+  }
+
+  .post-body img {
+    width: 100%;
+    border-radius: 6px;
+    display: block;
+    margin: 12px 0;
+  }
+  .post-body img.banner {
+    border-radius: 8px;
+    margin: 16px 0;
+    box-shadow: 0 4px 16px rgba(0,0,0,.2);
+  }
+
+  .post-body h2 {
+    font-family: 'Black Ops One', cursive;
+    font-size: 18px;
+    color: #1a1a2e;
+    margin: 28px 0 14px;
+    padding-left: 12px;
+    border-left: 4px solid var(--primary);
+    line-height: 1.3;
+  }
+  .post-body h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 18px 0 10px;
+  }
+  .post-body p {
+    margin-bottom: 14px;
+    line-height: 1.7;
+    color: #444;
+  }
+  .post-body strong { color: var(--primary-dark); }
+  .post-body a { color: var(--primary); text-decoration: none; }
+  .post-body a:hover { text-decoration: underline; }
+
+  .features-list {
+    background: #f8feff;
+    border: 1px solid #d0eef5;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    list-style: none;
+  }
+  .features-list li {
+    padding: 5px 0;
+    font-size: 14px;
+    color: #444;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .features-list li::before {
+    content: '✔';
+    color: var(--primary);
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* TABLE */
+  .classic-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .classic-table thead {
+    background: linear-gradient(135deg, #1a1a2e, #03a7c1);
+  }
+  .classic-table th {
+    color: #fff;
+    padding: 11px 16px;
+    text-align: left;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    letter-spacing: .5px;
+    font-size: 13px;
+  }
+  .classic-table td {
+    padding: 9px 16px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+  }
+  .classic-table tr:nth-child(even) td { background: #f8feff; }
+  .classic-table tr:last-child td { border-bottom: none; }
+  .classic-table tr:hover td { background: #e8f7fb; }
+
+  /* SECTION BANNERS */
+  .section-banner {
+    background: linear-gradient(135deg, #1a1a2e, #0d1a2e);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 22px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-banner .flag { font-size: 22px; }
+  .section-banner h2 {
+    font-family: 'Black Ops One', cursive;
+    font-size: 16px;
+    color: #fff;
+    margin: 0;
+    border: none;
+    padding: 0;
+    letter-spacing: 1px;
+  }
+
+  /* PLAYER CARD */
+  .player-section {
+    background: linear-gradient(135deg, #f8f9ff, #eef7fb);
+    border: 1px solid #d0eef5;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 20px 0;
+  }
+  .player-title {
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    color: #1a1a2e;
+    margin-bottom: 12px;
+  }
+
+  /* IMAGE GRID */
+  .img-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .img-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  @media (max-width: 500px) {
+    .img-grid-2 { grid-template-columns: 1fr; }
+    .img-grid-3 { grid-template-columns: 1fr 1fr; }
+  }
+  .img-grid-2 img, .img-grid-3 img {
+    margin: 0;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  /* DOWNLOAD BOX */
+  .download-section {
+    background: linear-gradient(135deg, #0d0d1a 0%, #1a1a3e 100%);
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+    margin: 28px 0;
+  }
+  .download-section h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    color: #fff;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+  }
+  .download-section p { color: #aaa; font-size: 13px; margin-bottom: 16px; }
+  .download-btn {
+    display: inline-block;
+    background: #fff;
+    color: #1a1a2e;
+    padding: 12px 32px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    border: 1px solid rgba(0,0,0,.08);
+  }
+  .download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,.16);
+    text-decoration: none;
+  }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+  .widget {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  }
+  .widget-title {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    padding: 11px 16px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .widget-body { padding: 14px; }
+  .label-list { list-style: none; }
+  .label-list li {
+    border-bottom: 1px solid #eee;
+    padding: 7px 0;
+    font-size: 13px;
+  }
+  .label-list li:last-child { border-bottom: none; }
+  .label-list a {
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color .2s;
+  }
+  .label-list a:hover { color: var(--primary); }
+  .label-list a::before {
+    content: '▸';
+    color: var(--primary);
+    font-size: 11px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #1a1a2e;
+    color: #aaa;
+    padding: 28px 16px;
+    margin-top: 40px;
+    text-align: center;
+    font-size: 13px;
+  }
+  footer .footer-links { margin-bottom: 12px; }
+  footer a { color: #aaa; text-decoration: none; margin: 0 10px; }
+  footer a:hover { color: var(--primary); }
+
+  /* DIVIDER */
+  .divider {
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), transparent);
+    margin: 20px 0;
+    border-radius: 2px;
+  }
+
+  /* SOURCE BADGE */
+  .source-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 8px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR removed per request -->
+
+<!-- HEADER -->
+<header>
+  <div class="inner">
+    <div class="site-title">WahbiStore</div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="inner">
+    <!-- Navigation links removed per request -->
+  </div>
+</nav>
+
+<!-- MAIN LAYOUT -->
+<div class="container">
+
+  <!-- ARTICLE -->
+  <main>
+    <article class="post">
+      <div class="post-header">
+        <span class="post-label">Patch</span>
+        <h1 class="post-title">eFootball 26 Mobile – WORLD CUP PATCH (v5.5.0)</h1>
+      </div>
+
+      <div class="post-body">
+
+        <!-- PATCH TITLE BLOCK -->
+        <div class="patch-title-block">
+          <div class="soccer-icon">⚽</div>
+          <h2>eFootball 26 Mobile – WORLD CUP PATCH</h2>
+          <div class="version">(V.5.5.0)</div>
+        </div>
+
+        <!-- HERO IMAGES -->
+        <div class="img-grid-2">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgBNkTwVulSATo-r7gfu7l7jxziFxe3P0PcaR6puMf_zD38Du58FuQ0ZwvlJYQgr7B--B1Jl9u9n5arl0vIHhP56AGS1jLzDIlWASGwvBxKyfWEVehQs0hyWUUmzQwvAW-r8FOOV1Boj6Gl54PWpDAriQYt428A7hn5tr6V0zmVDEElLlFPBIRWdauS8gqR" alt="eFootball 26 Patch Preview">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEiebqYf_B83MjsnVnTwztwQCN64hhYdof9M4Og1CzFETuLbX6zF2NpDdACGjwAVKPaWL28T98oZnmUIkstJJe_GDNsGRSr8l97XVrTN_0wpxSlKnN33uJsgT5tmGCQFbzjzkWFiQ-0wJu5FfyDHeUXZESJv8F9dslEYo1mny0dUBwol-Scq7INbqju6sF8r" alt="eFootball 26 Patch Preview 2">
+        </div>
+
+        <div class="img-grid-2">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEg-1YqoQG1-hEN-h6bhymcDZ54k2gEpXxdI1CXB_wvJ3YunQEcrBPd2JvuuQyEC1dfcLldjERxcJy4A16UmOHAUzzHOox1XztoINTyHhiuzw0nY6PCFOP1LbHVlKz8uv99iioKWfaguG2DuITCLIOg2CwQV6yFhwEK9HVkWOHVqvavo_gGg3YrbGXNhPjtn" alt="Patch Preview 3">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgsA-0d2W415Q_ucXx1XuOqF74SZdkisojtJcGS1T_GKNCU6D_q1Jc7K9TnpEF9slyIfDbkJ57HfQ8z7ZS8Rpv5lgnCHsYS9pbhaXppFOPTWcScr8hDd53uJ6XeDRKmMgaLWoOEv-Xu8GgSmIuXWz5hF32xvtdfUI1IvgIj9A1B8W7uMD69WU3zmBWEq53m" alt="Patch Preview 4">
+        </div>
+
+        <a href="https://blogger.googleusercontent.com/img/a/AVvXsEjqR_TNbiZrX5sRZdA9ZOSfuJKVWDvHbtjRzyYnIG21tvz4A_TsQiQL-OdHTXqsVhjMmdoD8XHo3s259e20IhCELgtQHsNnsGGIxMdCM3Us-FeF76G6COj2MCMBCiPyNI0a0HO9vWxzCdwq4celJlmL68AcmbagvRLRmna6v1Dj3EVh_Aabhd8BysxGgkWA" target="_blank">
+          <img class="banner" src="https://blogger.googleusercontent.com/img/a/AVvXsEjqR_TNbiZrX5sRZdA9ZOSfuJKVWDvHbtjRzyYnIG21tvz4A_TsQiQL-OdHTXqsVhjMmdoD8XHo3s259e20IhCELgtQHsNnsGGIxMdCM3Us-FeF76G6COj2MCMBCiPyNI0a0HO9vWxzCdwq4celJlmL68AcmbagvRLRmna6v1Dj3EVh_Aabhd8BysxGgkWA=w640-h288-rw" alt="eFootball 26 World Cup Patch Banner">
+        </a>
+
+        <!-- DESCRIPTION -->
+        <h2>🔥 eFootball 2026 Mobile WORLD CUP 26 Patch</h2>
+
+        <p><strong>eFootball 2026 Mobile WORLD CUP 2026 PATCH</strong> is one of the best new patches for the game, bringing a completely refreshed experience with the <strong>fully updated WORLD CUP 2026 PATCH</strong>, legendary players, new match balls, improved stadium atmosphere, and optimized graphics.</p>
+
+        <p>This version comes in a <strong>3-in-1 edition</strong>, allowing players to enjoy multiple patch features in a single version with smoother performance and better graphics.</p>
+
+        <p><strong>Source:</strong> <span class="source-badge">WahbiStore</span></p>
+
+        <div class="divider"></div>
+
+        <!-- WHAT'S NEW -->
+        <h2>✨ What's New in eFootball 26 Mobile Patch v5.5.0</h2>
+
+        <ul class="features-list">
+          <li>Fully updated <strong>Premier League teams</strong></li>
+          <li>New <strong>UCL menu theme</strong></li>
+          <li>Classic European club kits added</li>
+          <li>New <strong>Champions League Graphic Theme</strong></li>
+          <li>New UCL <strong>Scoreboard</strong></li>
+          <li>Custom Button Controller</li>
+          <li>Added <strong>CAF African Champions League</strong> with new teams</li>
+          <li>High graphics performance fixes and reduced lag</li>
+          <li>Improved <strong>stadium atmosphere, crowd and tifos</strong></li>
+          <li>6 official EPL balls + special plastic ball added</li>
+          <li>Added <strong>German League (Bundesliga)</strong> with updated teams</li>
+        </ul>
+
+        <!-- MORE PREVIEW IMAGES -->
+        <div class="img-grid-2">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEimd7PiMzYNczh9zniENFddjnrsXItntCzYLJe-DvF8lBBo2N5BVid53vkqpl8t7LxtYOBu8GCOTEAKPrrt94zO-viTV-gIkgciGtz962v16iqFIvUf6WsW1SR2Wl_--oHhBwM2OXi9pKHm-AOn3Hk82oQZeyOL9ZeWzqqffw33iixBWlxigw4UhqY4K3d5" alt="New Features">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEh773bJTb_OYqxQ26DomQKCH_mqcNJpk29vbNrKUBd2oFAU7BDeIg3eMJlHwH7g1xc0hhXGDrgDvSCL0mklGKnPbodoMGokxEmWfE4osNSy2usRXP9Ud4F746RQ7SOf3ch2uwK6kift7QgCPgRxukpDExO15e9X9OwjxSDGI1lmisjOq4yYCklBr0EQKHP8" alt="New Features 2">
+        </div>
+        <div class="img-grid-3">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhahKbtd5YdRfF2Y6qyJ86EJLEUwO30QyRD_yLLXM5cCPaIxJaBg6O_C6MvIzJj1iSn4eiYO13BPe1RXguwTKNvqh1hc_j0ahx1BnmOUK0B2L1_xnqN2KloHn9eKGS4iwJzwMNxjaORbLNwjqrfj-QKMqZtYk1qfXrQ2CfHWCTavLXA5L4s2WMzTL-wrpZ1" alt="Feature 3">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgMpbG1_7LTgGuOuPolI86Dfl6LYQOPKi6TkUalOyMZP5Yn4Ht4WPvCcHqXuUPIq5UgQ-oDkYD11jo_Sr1qln4sxbwNOoZEYi5QN19FsdIp6_nNEOaAl9bnPXm1zk1Ryi5dIO4gNhllKJuzYU5raMXoXyv7Ty2bDSYpJAEFSfsndTa8hWAHmsbHeMcji6wu" alt="Feature 4">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjPBZeBd-IM9kdXuaXnhOg7rQ4v60W_fh8U7tl7NQDf6-K6elL67dK8XyxiUh-IElxiVIxYQ0Zkk2vR0-Bho3rMP7dNOr--4_7apyPi4LlYVgbRHoa4dQZTMtghraF3adqU5l6ovr9xYXELTZyozmnaXrXPDNYnGAMq3kQ7w0duRjgpUfpevPAqUd2e8r_5" alt="Feature 5">
+        </div>
+
+        <div class="img-grid-2">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjEjb4YV2iojijsQ-SYR-LknIWLKms1OOtYhRPhegmqKZcl4HjQRPTRTPo0k8aURNhIeCAwidNdjXgEktIlDBL__ILfIvmn6DR4vQv-mRbgt5zh16bvTgQyApLZuRacIK3zSUxvZP7M6C0Gv7vD94QzvpEpa9KwP0wO4PJVfA6pJD0qc87EMxG8kfXucF87" alt="Feature 6">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEi4dOyFMR4VO6A0AOAaugzVQg-5_X4EEi38SnC3dxx0RhXnxV4jwINGLmPXH3RP6mZRNBFRx7CeunMR0lLdVSg_gTCz-daUri77DeRSdNNq6fBBNXCQ7NMCWWTxAQECu5EZ_FX6xNPrfOq9ss6EyuuacH0ou-8OhqZ_yTIeubdPv5t5EecIHFdiiE3ZE7o3=w640-h288-rw" alt="Feature banner">
+        </div>
+
+        <!-- LICENSED KITS -->
+        <h2>🏟️ Licensed Kits</h2>
+        <ul class="features-list">
+          <li>Premier League: logos, and kits</li>
+          <li>Serie A: Correct team names, logos, and kits</li>
+          <li>La Liga: Correct team names, logos, and kits</li>
+          <li>Scottish Premiership: Converted to Classic Kits</li>
+          <li>Added <strong>German League (Bundesliga)</strong> with updated teams</li>
+          <li>AFRICA League: CAF</li>
+        </ul>
+
+        <!-- BUNDESLIGA -->
+        <div class="section-banner">
+          <span class="flag">🇩🇪</span>
+          <h2>German League (Bundesliga Added)</h2>
+        </div>
+        <p>The <strong>German Bundesliga</strong> has been fully added with updated teams, kits, and logos.</p>
+
+        <div class="img-grid-2">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgDAoo2sqO0fS_MicbXT2HkPHIj8AoMVnW6l7ibHNuLjvFCQoVCh8o-AwDQMSzvsfrSsodVQDeRsyjTpjUKCd38igVxVT9SNIpFZwThp2GPbYycLVswVwVRH9OJvbc2frkQkqQRN9lpMfxtEF5VkoOdkLTnH7idwzLrYdgZZwyI_zOx7fGCYZNm4V2PS3tX" alt="Bundesliga 1">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEijO-LuUt12TP9vJIQYBQ-v97OoWNX6LQix_1l37od71Xa98PkkXSQHmDRf9dqte_3wFFPP7WL83puNXab_zy7xPmHQhXPd4Sj1rLE3BMdvO8fSX3Zlr5HDidXaaRYVqHheNreHYunuYfBk4DXeBiFX36mm4gfFp9xSOhPvOk_VKskGUyd-Bd75rWte_GTU" alt="Bundesliga 2">
+        </div>
+        <div class="img-grid-2">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjuWwEsXAvNrOCaefxebJ10AuLMvmaBoaRpNe9moEM6NktnkBEAFWpOqBZto91n8nomjtiNYrsrHdyIuq3OUcOYedd6OItJmFJpGickgd7qh31I4Y5hBk0-9u7c5mIy7CFHafRXdUgTE51p_Ty4pFJeek5yiF0ZlUmTQLlYYF65b2JWdiaCJyo43u7imLf3" alt="Bundesliga 3">
+          <a href="https://blogger.googleusercontent.com/img/a/AVvXsEgTZX6xYnyKApv4P-S8VCX9hGX5CTqPAlp2bPHoJ4AWD-NFO_mWm09W8rZGWzfy_Gw_c9BudCfFDYqKtLBhSA6f4G3WpSgNVx6ksb5CsZSmn7263vtb2UfpCcQzK4pT5spHnYp_UR6xucNt1v8AAdFLPw3kjl-KAVH3MluWLrUhU1S-FvuBSIL_-TwxuMlG" target="_blank">
+            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgTZX6xYnyKApv4P-S8VCX9hGX5CTqPAlp2bPHoJ4AWD-NFO_mWm09W8rZGWzfy_Gw_c9BudCfFDYqKtLBhSA6f4G3WpSgNVx6ksb5CsZSmn7263vtb2UfpCcQzK4pT5spHnYp_UR6xucNt1v8AAdFLPw3kjl-KAVH3MluWLrUhU1S-FvuBSIL_-TwxuMlG=w400-h180-rw" alt="Bundesliga Banner">
+          </a>
+        </div>
+
+        <!-- CAF section removed per request -->
+
+        <!-- PREMIER LEAGUE -->
+        <div class="section-banner">
+          <span class="flag">🏴</span>
+          <h2>Premier League</h2>
+        </div>
+        <p>The <strong>English Premier League</strong> has been fully updated with official teams, kits, and logos.</p>
+
+        <div class="img-grid-3">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjjQ_P2g3XU0Gh_ZwJTBSX4rlxwfOVt9L5NzBcs--JZeopd0-7zM4i9ZqGl1G9zkd0coBAS06wJnu-Sm557tT-SPADvxHzUOW6KOSucdqNQz0qRsZxA_vQ2aWldmnTJciD7zeYgJARkfJCuMU-byYferZn-k4Rbs9hWlELP7KQwP6joIvdMjNsxF0VkyGxL" alt="PL 1">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjWkZIDtmheMjRqURHbuOm4nCSzuyG73p1EEdmc7kqPngW79WHEtQtH9pDE_iJsPodYv-brfIcP0jdU_hGG-zD_X-7e6bx4Nze613lOBb6BvOlH80TLQQKhWzszylc_UwcAL_eR7F5jerV3D6n4kZLKKrcOVE1aY0F3ZSt0XOO2xSTPh4MPMyAYhR3mkgBY" alt="PL 2">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhSMwaK1MTTpf2G1t5-XwMMVo1_MvwMsRtq-LAgEdsDahFn7WpAsEEFdE6Kq3XJsK8ChsEfxPNfPpeJKK5Xk-Fx8MDtr2JuR_WbFY0eBtYOwXnaoJYZ9bYH5lngNOrHE6izZk1wjGYCn_noJEJTXaKNQrrwIEgVVukVoeyeLLqF_Dj4n640HUfejjpiC-Bg" alt="PL 3">
+        </div>
+        <div class="img-grid-2">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgNm9kfI0hPvPzcyMI244jgqe47tt-aLCtPu57QUaoZhZyiRaI0umgZWSV8N77iglAcorvSYS4mZ39rYQRiOz99yT-_3B-iqX1uGITrG4MlZqO2rZxbPwoikzzQpxEQzRUuU7WjhdE1YxZw-_kWZ226oixAroGIlTGvu3dp0KWhDi3pKGLFxhseoAxuv9YQ" alt="PL 4">
+          <!-- Removed PL banner image/link per request -->
+        </div>
+
+        <!-- LA LIGA -->
+        <div class="section-banner">
+          <span class="flag">🇪🇸</span>
+          <h2>La Liga</h2>
+        </div>
+        <p>La Liga teams are also updated with corrected kits and logos.</p>
+
+        <div class="img-grid-3">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEg_UrcwR80am-q1onTRu1WSnIsB-bMiMY_I3lxoWQMgIGFwH-6YNz6_1d3y0VGZuBDxYZ5-9sJaAf9BUX-3P_iqRgLJzdi6XJ7jhA76RQL7cWiDKAvoRM7EciqmOIQOjgw8WFrpYOSKEKejHcPYVTLlGfPbYuCrmQBC2UQrq6Mgyw05I4ovbfcjscdupDnh" alt="LaLiga 1">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhS69dP78RQF38cqk883g86D3G457Brvuw1E9Zv4jHztqMmCOdxBgoo6nJ3QJ4UBbdDSN4_JJDjrL8zH4ACsm5s7_ZnwX-M-WxCH-js3AIyZlwYBabilD9pOiJJuJseIToRnLMkpBu_g6lXK9jkcOg1kn5jKt36iKf6IkwXYePbs2CZhUDPypMFpg8nnotl" alt="LaLiga 2">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEj5gp3QtYg3IHqaYoYHcWFYAj9fAXFMWZf3Ph599F0UBQ0AMIMM7gMhF6vE0mjjUso_2OH84jUIJP6n6ruyvrZF2T_K_pAsBPiXbF9a0nIWkEaiNki6vn7-sFS8y9-16SuOJ4X5tJLKGAdd9RAd7PtdY9YdFKs1EpXzUtoCu2glBp7LJzZAP3Kt4_qxfWcj" alt="LaLiga 3">
+        </div>
+        <div class="img-grid-3">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhQWKdToGvc9kE6BaGgJEJlKLNDLwcVaCKsvi2rz1TgKJ1qRxk1-bNBxzNVmQ0QtlFhSmRfUtKbVmNV4SEDmpt-mqkZP_HT7WWOf870ghXsHfX0DkrhqZJrG96jzushKfrhTxH3IBDlg4p_hOjdYnfwXBYuJvKugjj1MldiN2ATrJEddiKBIM61OBvDageM" alt="LaLiga 4">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhR9lBZ-RNEwtXIw_AhMOE36D2-X21amvra91aRFKvN3PfbV7tdbGFhKkk3Tzu0QK5oi2JoElm6WxBOYKhhrmI18u_jPlZCEOhxIX4hAf23iVFhOrbdJJ7Kp_ZhUs7o_akwvfIw-ntVuf3Z4TMgMTf2KMEe4cWIGD_WTxLkoWda5xa2QOX7CUV4aAfKWcPU" alt="LaLiga 5">
+          <a href="https://blogger.googleusercontent.com/img/a/AVvXsEiAM2eYzYy4VSFJB8HirKsbvODRMIB1LVTUItL-KRtVG_wLQ676NTqyGqPMgOMDjjFYIjKK6PLB_dSzTlspofGU6R86NPGFaBSmRBjBxX1K0PTaRxtEktPv4_R298vweKH8u28HlHWalSoKdVSw6b7gdG4I-jTzQAsckfVowIXutiSRBN9lbGwCcCB9-esj" target="_blank">
+            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEiAM2eYzYy4VSFJB8HirKsbvODRMIB1LVTUItL-KRtVG_wLQ676NTqyGqPMgOMDjjFYIjKK6PLB_dSzTlspofGU6R86NPGFaBSmRBjBxX1K0PTaRxtEktPv4_R298vweKH8u28HlHWalSoKdVSw6b7gdG4I-jTzQAsckfVowIXutiSRBN9lbGwCcCB9-esj=w400-h180-rw" alt="LaLiga Banner">
+          </a>
+        </div>
+
+        <div class="img-grid-3">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjzRd3E8Rk6npsReN-5FclbPslTroB_RHv5cWzW1vdlRYE7tqiJBeEpv79-tZTPNo2_EfM2894ESLU30XOezckQvqkAnCTUGMeha_kQbDT1wliR7kPMpCh6kvVCJiBzBrKSWDDYhVvvfIm5og8y_wvrv3DqVmz70fh6grDTwWC967EklhAzadvsWU9HlNDm" alt="LaLiga extra 1">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgsMAJhH9utg7m-4YwkYoLCvawhiN9iygk2zg8Cc2pZfWc8irDrW2Y3CWMsxdgArlhvBcqxCqgOB2P3VghBOxecAtAPTHTQ7VPXxO6W_6PPSZdt8Lpq4EkHcguwDo3zHPH7W_REShx8Z2nvj1Z2SNIXvQxY_CDihsX4RuAmwqCJN5DtZFgYX_UBPGxvbUvu" alt="LaLiga extra 2">
+          <!-- Removed LaLiga extra 3 image per request -->
+        </div>
+        <div class="img-grid-2">
+          <!-- Removed LaLiga extra 4 and 5 images per request -->
+        </div>
+
+        <!-- Removed Serie A banner image/link per request -->
+
+        <!-- CLASSIC REPLACEMENTS TABLE -->
+        <h2>🔄 Classic Club Replacements</h2>
+        <table class="classic-table">
+          <thead>
+            <tr>
+              <th>Removed Club</th>
+              <th>Classic Club</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Aberdeen FC</td><td>AC Milan Classic 04-05</td></tr>
+            <tr><td>Celtic FC</td><td>Arsenal 2004</td></tr>
+            <tr><td>Dundee FC</td><td>AS Roma 98</td></tr>
+            <tr><td>Dundee United FC</td><td>Real Madrid 2017</td></tr>
+            <tr><td>Falkirk FC</td><td>Bayern 2012</td></tr>
+            <tr><td>Hearts</td><td>Chelsea 11-12</td></tr>
+            <tr><td>Hibernian</td><td>Barcelona 2009</td></tr>
+            <tr><td>Kilmarnock</td><td>Inter Classic 2009</td></tr>
+            <tr><td>Livingston</td><td>Juventus Classic 2005</td></tr>
+            <tr><td>Motherwell</td><td>Liverpool 2006</td></tr>
+            <tr><td>Rangers</td><td>Manchester United 02-03</td></tr>
+            <tr><td>St. Mirren</td><td>Manchester United 2007</td></tr>
+          </tbody>
+        </table>
+
+        <!-- Removed two classic preview images per request -->
+
+        <!-- CRISTIANO RONALDO -->
+        <div class="player-section">
+          <div class="player-title">👑 Cristiano Ronaldo – 2006</div>
+          <div class="img-grid-2">
+            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEis7a-wAGScuHnZhvwChiuSo1qHDYKIQLnT41Wdszyi4gW9xhCyb54i57MzwylFW2e4bi8kmGLt34izUHBXkSQgi6O2y4QEu-IIXrmJ-Ips3psjMXxZ8pTikGjE9pjkh8iU9oOQYtSSVS1Uv4PDk1fjv9xJpqfNF3q8x3sxgs2OeEIgWWsc7I64qKq8lvsD" alt="CR7 1">
+            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjs2Lw__lHkJV0CmKNmCYE2VMuPLkbiWjH7sy8TqCBihGJR4HmWoDs91eHB-vLnRfTRydoLZtwWERrUlwlZnNwp-rlVAgMJPHlx7G824ugheOvjQxamU7xsNUTlROlt2P2gF-uihCESK9eu8xvgT3d_oHiHrisJYYTRwqcsycFi23tea3fIHIqMHK7PqYU9" alt="CR7 2">
+          </div>
+          <a href="https://blogger.googleusercontent.com/img/a/AVvXsEj3H4yYoiraTWykQl0OxlkhiOOuDA2gVIA8wsrXBbXVtntg-Bf4drLofuHm7SKY7bznbUA0Tez-7qGxh0f0Ke2lqzDspYnr2I9jYFtJ28v_YTpbhvZcHbn6UmV1ToQyUzOeU6s9Ejw_zMVRAtsuBiuM-ufHFFCzF_wtaf41wnlZ8wM_CJ1Fuo_vmcBUWR3Z" target="_blank">
+            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEj3H4yYoiraTWykQl0OxlkhiOOuDA2gVIA8wsrXBbXVtntg-Bf4drLofuHm7SKY7bznbUA0Tez-7qGxh0f0Ke2lqzDspYnr2I9jYFtJ28v_YTpbhvZcHbn6UmV1ToQyUzOeU6s9Ejw_zMVRAtsuBiuM-ufHFFCzF_wtaf41wnlZ8wM_CJ1Fuo_vmcBUWR3Z=w400-h180-rw" alt="CR7 Banner">
+          </a>
+        </div>
+
+        <!-- MESSI -->
+        <div class="player-section">
+          <div class="player-title">🐐 Lionel Messi – 2006</div>
+          <div class="img-grid-2">
+            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhZYVAPT8dMUc3VpZ5BXZYQEbjSo_pU-yY_BnZgQIJ4ne82lIzDhpRlaxIMbEODaq4zvVFPSTVpsgz2OG4woFD6OjKdb1HSNAvs1dsMsq4jTJLAejD4N6XXU-18xd0UGbA3oT1u61SMxTHqz9JW2auvWd7f3adNRBW8Uv3EW5gh-Avq27JJBZTsfuhcUtPv" alt="Messi 1">
+              <img src="https://blogger.googleusercontent.com/img/a/AVvXsEj9tzx7Jcyrq0_GImiObnW2C7Q2MnQVrhr81KbDznBA8S2AgkWUyO9LGRIx6ajFF96M7YsdAy8nRPkI-FXcEBxxMsKswvQGNTBHvX89va7wfiGudgDQGNOq5CWj6c-msStdlGIns8ZYTxQmh1stP_Ig_Du0pFjH5KsTySJK2CGIWXzSgFqg5pQ8Sg4x1TJ8" alt="Messi 2">
+          </div>
+          <!-- Removed Messi banner image per request -->
+        </div>
+
+        <!-- MESSI EXTRA -->
+        <div class="img-grid-2">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEiCvBs_ilwVwvKIZEPjfDHkdli5ayLvguRu-ot7_I3hx_fwfQKv8vLn0n98fDc3fHbx_-gssRv05jQe3Zi1hxxzebO1Gy6eKhH3xXE-rqdEKCe0t7akiuDXFBqnTZC94GFUOWfkSQCZHucwm8ArXM4ixT3aZ4yRbny0pbe-nkpBZqEIwKdNPWEYdbV02hCC" alt="Messi extra 1">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjE2OFdiUvcIVTShLAeSfs-JquNEaxZTzkBojIYl_TUKvXACgdAEaHkNfAyrYwrh0cNOr5ZhQqskQaE7gY3flP7ZuLrFMjdufEFydds4HzSCNG6uBMHH-Cmd_XoGXdPX_U9UQ9ZiraMzSCB2SGQiSnT9Nppj7BrJh9SUqbEJ2ldGTY6rDdoVDBoIomTdMZu" alt="Messi extra 2">
+        </div>
+        <div class="img-grid-2">
+          <img src="https://blogger.googleusercontent.com/img/a/AVvXsEg8L9-zy11O7TGM28F6zWWmHA4ohe_xVusDMQhzUz0-FGFxGOjNKls0z-jQvh_x2Jp-Fx-A9wvVrFJtiH6XnEMgViyjEccWwOvDR7ylOhtQN4jTPZKr8rcI_UTMsQBvR5Nr_t-Nvby7Njkxd4ymly_v4xjwUm3jiNbYDTC1pUBVoFfeuMkgB3idFMZfPCGi" alt="Messi extra 3">
+          <a href="https://blogger.googleusercontent.com/img/a/AVvXsEhVZ5ZeJVowewR4VFj7ETE2Lzp7LCfeNAygIqR5gxs4_gjkbltXwUqCWe6-Tc6DUBFqESOBiL0t6bNKxfJxFXjrMQr56ciKsP4fqaQSz_qUCOct_v0fKTGiv3uCa9u9z76HITNhgbNA8dLFzBCNdEJowZJ3R8YCu8mSLwUjmGbO_Jo38rTFjTZXT86sE3K0" target="_blank">
+            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhVZ5ZeJVowewR4VFj7ETE2Lzp7LCfeNAygIqR5gxs4_gjkbltXwUqCWe6-Tc6DUBFqESOBiL0t6bNKxfJxFXjrMQr56ciKsP4fqaQSz_qUCOct_v0fKTGiv3uCa9u9z76HITNhgbNA8dLFzBCNdEJowZJ3R8YCu8mSLwUjmGbO_Jo38rTFjTZXT86sE3K0=w400-h180-rw" alt="Messi Banner 2">
+          </a>
+        </div>
+
+        <!-- Removed Thierry Henry and Ronaldo Nazário sections per request -->
+
+        <!-- DOWNLOAD SECTION -->
+        <div class="download-section">
+          <h3>⬇ DOWNLOAD PATCH v5.5.0</h3>
+          <p>Click the button below to download the eFootball 26 Mobile World Cup Patch.</p>
+          <a href="https://lipana.dev/pay/patch-f73d-1" class="download-btn">Download Now</a>
+        </div>
+        <div class="download-section" style="margin-top: 16px;">
+          <p>If the download does not start automatically after payment, text<strong>+254743045010</strong> to get the link.</p>
+        </div>
+
+      </div><!-- end post-body -->
+    </article>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <!-- Sidebar widgets removed per request -->
+  </aside>
+
+</div><!-- end container -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <!-- Footer links removed per request -->
+  </div>
+  <p>© 2026 WahbiStore. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
